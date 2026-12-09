@@ -2,7 +2,7 @@ I work on 3D face geometry and cross-domain gaze estimation — specifically whe
 
 Most of that research lives in private GitLab repositories. The public side is local-first AI tools, ranking systems, and small interfaces that have to survive real constraints.
 
-### Now
+### Now (December 2026)
 
 - Writing up a fixed-budget study of synthetic substitution for cross-domain gaze estimation.
 - Building **Study Studio** — a local-first study workbench that answers from your own materials and points to the exact line, page or timestamp.
@@ -39,6 +39,13 @@ Most of my Computer Vision work is private on [gitlab.com/k0luchiy](https://gitl
 |---|---|---|
 | **`behan`** | Gaze, head pose, multi-task facial analysis | 20+ dataset loaders, 50+ evaluation protocols, 6D/quaternion geodesic losses, `QuatRoPE`, quantile uncertainty, SLURM experiment tracking. |
 | **`mpfbgen`** | 3D synthetic humans | Multi-backend generation (HumGen3D, GNM, ICT, Unreal), multi-pass ground truth, raycast landmarks, world/head-space coordinates. |
+
+---
+
+### Talks
+
+- **Face swapping** — internal lab seminar.
+- **RoPE and rotary position embeddings** — internal lab seminar.
 
 ---
 
