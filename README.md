@@ -33,6 +33,12 @@ Leading author of an upcoming research paper on cross-domain gaze estimation and
 
 ### Private Research Work (GitLab — *access available on request*)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/research-pipeline-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/research-pipeline-light.svg">
+  <img alt="Private Research Ecosystem — mpfbgen, faceswap_gen, behan" src="assets/research-pipeline-dark.svg" width="100%">
+</picture>
+
 My core Computer Vision and synthetic-data research lives in private repositories on [**gitlab.com/k0luchiy**](https://gitlab.com/k0luchiy):
 
 - **`behan`** *(primary author, 75%+ commits)* — Research framework for **gaze estimation, head-pose estimation & multi-task learning** (~50k LOC Python: 20+ dataset loaders, 50+ experimental protocols, 6D/quaternion geodesic losses, `QuatRoPE` transformer, Pinball quantile uncertainty, 22-backbone benchmark). Studies fixed-budget synthetic substitution (**−2.66° on Columbia**, **−1.13° on MPII** at 25% synthetic share) and test-framing effects (**18.20° → 2.66°** matched crop).
