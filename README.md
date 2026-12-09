@@ -1,24 +1,26 @@
-# Anton Osipov
+I work on 3D face geometry and cross-domain gaze estimation — specifically when synthetic faces actually help a model generalize, and when the evaluation framing is the thing doing the work.
 
-**ML Research Engineer** · BSc AI Algorithms, Ural Federal University · Yekaterinburg  
-[anton.osipov.ml@gmail.com](mailto:anton.osipov.ml@gmail.com) · [LinkedIn](https://www.linkedin.com/in/anton-osipov42) · [Telegram @osipov5](https://t.me/osipov5) · [GitLab](https://gitlab.com/k0luchiy)
+Most of that research lives in private GitLab repositories. The public side is local-first AI tools, ranking systems, and small interfaces that have to survive real constraints.
 
-> **Research:** 3D face geometry, gaze & head-pose estimation, synthetic data pipelines *(leading author of an upcoming paper on cross-domain gaze & synthetic data)*  
-> **Stack:** PyTorch, `timm`, OpenCV, LightGBM, CatBoost · Python, TypeScript, C++ (Qt/QML) · Hybrid RAG, FastAPI, MCP · SLURM (V100/A100), Docker, Linux
+### Now
+
+- Writing up a fixed-budget study of synthetic substitution for cross-domain gaze estimation.
+- Building **Study Studio** — a local-first study workbench that answers from your own materials and points to the exact line, page or timestamp.
+- Looking at ranking models under temporal distribution shift: what still works when the candidate pool changes between train and test.
 
 ---
 
-### Selected Open-Source Projects
+### Selected work
 
-| Project | What it is | Architecture & Measured Results |
+| Project | The question | What I built |
 |---|---|---|
-| [**Study Studio**](https://github.com/k0luchiy/study-studio) | Local-first study & RAG workbench *(solo)* | Hybrid dense (`EmbeddingGemma 2`) + exact BM25 + RRF search with line/page/timestamp anchors; DTW lecture-slide alignment; SM-2 flashcards, glossary & verbatim citations tutor; 36-method daemon API across 6 interfaces (CLI, TUI, Web Studio, VS Code, MCP, daemon); ~111k LOC, **1,800+ tests**. |
-| [**Avito ML Cup 2026**](https://github.com/k0luchiy/AvitoMLHack) | Personal feed ranking (`avito-rank`, *primary contributor*) | 4 orthogonal model families (`SoloTransformerRanker`, `DecoupledTransformerRanker`, heterogeneous `FeedGraphRanker`, LightGBM/CatBoost + RQ-KMeans semantic IDs) + 5-fold OOF Stage-2 under zero-leakage temporal validation; **+0.0392 Val NDCG** (`0.3533 → 0.3925`) & **+0.0366 Public LB** (`0.3461 → 0.3827`); 91 hypotheses, 212 experiments, **343 tests**. |
-| [**TMK Decision Studio**](https://github.com/k0luchiy/tmk-decision-studio) | IT make-or-buy estimator — **1st Place at RadioHack 4.0** *(TMK++ track)* | Decomposes IT briefs into 3 execution scenarios (in-house / contractor / hybrid) with P10–P90 cost & schedule ranges, TCO, break-even, Data Hub versioning & PDF/XLSX/JSON export; React 18 + Fastify 5 + shared TypeScript/zod; **321 tests**. |
-| [**R2D2 (`R2_yandex_station`)**](https://github.com/k0luchiy/R2_yandex_station) | Voice & text gateway for Yandex Station → `opencode` *(solo)* | Engineered around Alice's hard 4.5s timeout (`p50 = 1.67s` voice path) with persistent SQLite sessions, async Telegram escalation, and Telegram-brokered agent permissions; **1,068 tests**. |
+| [**Avito ML Cup 2026**](https://github.com/k0luchiy/AvitoMLHack) | How far can ranking go when train and test come from different candidate pools and drift in time? | Four model families (two Transformers, a feed graph, GBDT) plus a 5-fold OOF stage-2 under strict temporal holdout. **+0.0392 Val NDCG**, **+0.0366 Public LB** over baseline. |
+| [**Study Studio**](https://github.com/k0luchiy/study-studio) | Can a study tool answer from your own materials and point to the exact line, page or timestamp — without sending anything to the cloud? | Hybrid dense + BM25 search, DTW lecture-slide sync, SM-2 cards, glossary, citations tutor, six interfaces. |
+| [**TMK Decision Studio**](https://github.com/k0luchiy/tmk-decision-studio) | Can an IT make-or-buy estimate be a range with explicit assumptions instead of a single number? | Three scenarios, P10–P90, TCO, break-even, Data Hub versioning, PDF/XLSX/JSON export. **1st place at RadioHack 4.0** (TMK++ track). |
+| [**R2D2**](https://github.com/k0luchiy/R2_yandex_station) | What does an LLM agent look like when the platform gives it 4.5 seconds? | Voice fast path + async Telegram escalation, persistent sessions, Telegram-brokered permissions. |
 
 <details>
-<summary>Product screenshots — Study Studio &amp; TMK Decision Studio</summary>
+<summary>Two product screenshots</summary>
 <br>
 
 | Study Studio — Search & Reader | TMK Decision Studio — Scenario Overview |
@@ -29,19 +31,25 @@
 
 ---
 
-### Private Research (GitLab — *access available on request*)
+### Private research (GitLab — access on request)
 
-My core Computer Vision and synthetic-data research lives in private repositories on [**gitlab.com/k0luchiy**](https://gitlab.com/k0luchiy):
+Most of my Computer Vision work is private on [gitlab.com/k0luchiy](https://gitlab.com/k0luchiy). Two repositories are worth mentioning:
 
-| Repository | Role | Scope & Capabilities |
+| Repository | Focus | What's inside |
 |---|---|---|
-| **`behan`** | Primary author | Research framework for **gaze estimation, head-pose estimation & multi-task facial analysis**: 20+ dataset loaders, 50+ evaluation protocols, 6D/quaternion geodesic losses, `QuatRoPE` transformer blocks, quantile uncertainty estimation, and reproducible SLURM experiment tracking. |
-| **`mpfbgen`** | Primary author | Multi-backend **3D synthetic human generator** (Blender/HumGen3D, GNM, ICT, Unreal) producing multi-pass ground truth (RGB, normals, head/eye masks, Canny edges), raycast occlusion-aware landmarks, and dual world/head-space 3D coordinates for cluster-scale rendering. |
+| **`behan`** | Gaze, head pose, multi-task facial analysis | 20+ dataset loaders, 50+ evaluation protocols, 6D/quaternion geodesic losses, `QuatRoPE`, quantile uncertainty, SLURM experiment tracking. |
+| **`mpfbgen`** | 3D synthetic humans | Multi-backend generation (HumGen3D, GNM, ICT, Unreal), multi-pass ground truth, raycast landmarks, world/head-space coordinates. |
 
 ---
 
-### Earlier Work
+### Earlier work
 
-- [**TransportationApp**](https://github.com/k0luchiy/TransportationApp) — Modular C++ / Qt QML / CMake / MySQL desktop application (graduation project).
-- [**CatDeputy**](https://github.com/k0luchiy/CatDeputy) — Cross-platform React / TypeScript / Capacitor hackathon prototype.
-- **C++ SWE Intern** *(Novye Telecom Solutions / Phoenix Education)* — LTE UE/eNodeB simulation, ASN.1 serialization, ITTI messaging, RapidJSON.
+- [**TransportationApp**](https://github.com/k0luchiy/TransportationApp) — C++ / Qt QML / CMake / MySQL desktop app for transportation operations (graduation project).
+- [**CatDeputy**](https://github.com/k0luchiy/CatDeputy) — React / TypeScript / Capacitor hackathon prototype.
+- **C++ SWE Intern** at Novye Telecom Solutions — LTE UE/eNodeB simulation, ASN.1, ITTI messaging.
+
+---
+
+[anton.osipov.ml@gmail.com](mailto:anton.osipov.ml@gmail.com) · [LinkedIn](https://www.linkedin.com/in/anton-osipov42) · [Telegram @osipov5](https://t.me/osipov5) · [GitLab](https://gitlab.com/k0luchiy)
+
+Open to research internships and ML engineering roles.
